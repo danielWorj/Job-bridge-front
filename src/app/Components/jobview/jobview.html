@@ -27,7 +27,8 @@
 
 <div class="main-container">
   <div class="jobs-list" [class.hide]="showDetail() && isMobile">
-   @for (job of listOffre(); track $index) {
+  @if (listOffre().length!=0) {
+     @for (job of listOffre(); track $index) {
      <div 
       class="job-card"
       [class.active]="selectedJobId === job.id"
@@ -56,8 +57,16 @@
       <div class="meta-item mt-2">
         <i class="fas fa-clock"></i> {{ job.posted }}
       </div> -->
+      </div>
+    }
+  }@else {
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border text-info" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <span class="text-black">Veillez Patienter un instant...</span>
     </div>
-   }
+  }
   </div>
 
   <div 
