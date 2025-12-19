@@ -1,7 +1,7 @@
-const apiUrl = "https://job-bridge-api.onrender.com/api/rhassistant";
-const host = "https://job-bridge-api.onrender.com";
-// const apiUrl = "http://localhost:8080/api/rhassistant";
-// const host = "http://localhost:8080";
+// const apiUrl = "https://job-bridge-api.onrender.com/api/rhassistant";
+// const host = "https://job-bridge-api.onrender.com";
+const apiUrl = "http://localhost:8080/api/rhassistant";
+const host = "http://localhost:8080";
 const posteurl = `${apiUrl}/offre`;
 
 

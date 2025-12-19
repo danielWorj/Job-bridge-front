@@ -1,125 +1,163 @@
+<div class="header">
+  <button 
+    class="back-button" 
+    [class.show]="showDetails && isMobile"
+    (click)="goBackToList()">
+    <i class="fas fa-arrow-left"></i>
+  </button>
+  <div class="container">
+    <h1><i class="fas fa-briefcase"></i>TalentHub - Offres d\'Emploi</h1>
+  </div>
+</div>
 
-
-    <div class="search-bar" id="searchBar">
-        <div class="container">
-            <div class="input-group">
-                <span class="input-group-text bg-white border-end-0">
-                    <i class="fas fa-search text-muted"></i>
-                </span>
-                <input type="text" class="form-control search-input border-start-0" placeholder="Rechercher un poste, une entreprise..." id="searchInput">
-            </div>
-        </div>
+<div class="search-bar" [class.hide]="showDetail() && isMobile">
+  <div class="container">
+    <div class="input-group">
+      <span class="input-group-text bg-white border-end-0">
+        <i class="fas fa-search text-muted"></i>
+      </span>
+      <input 
+        type="text" 
+        class="form-control search-input border-start-0" 
+        placeholder="Rechercher un poste, une entreprise..." 
+        [(ngModel)]="searchTerm">
     </div>
+  </div>
+</div>
 
-    <div class="main-container">
-        <div class="jobs-list" id="jobsList">
-            @for (job of listOffre(); track $index) {
-                 <div class="job-card active" (click)="findDetailOffre(job)" >
-                    <div class="job-header">
-                        <div class="company-logo">{{job.entreprise.charAt(0)}}</div>
-                        <div class="job-info">
-                            <div class="job-title">{{job.intitule}}</div>
-                            <div class="company-name">{{job.entreprise}}</div>
-                            <div class="job-meta">
-                                <span class="meta-item">
-                                    <i class="fas fa-map-marker-alt"></i> {{job.localisation}}
-                                </span>
-                                <span class="meta-item">
-                                    <i class="fas fa-briefcase"></i> {{job.typeContrat.intitule}}
-                                </span>
-                                <span class="meta-item">
-                                    <i class="fas fa-euro-sign"></i> {{job.salaireMin}} - {{job.salaireMax}}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                  
-                </div>
-            }
+<div class="main-container">
+  <div class="jobs-list" [class.hide]="showDetail() && isMobile">
+   @for (job of listOffre(); track $index) {
+     <div 
+      class="job-card"
+      [class.active]="selectedJobId === job.id"
+      (click)="findDetailOffre(job)">
+      <div class="job-header">
+        <div class="company-logo">{{ getCompanyInitial(job.entreprise) }}</div>
+        <div class="job-info">
+          <div class="job-title">{{ job.intitule }}</div>
+          <div class="company-name">{{ job.entreprise }}</div>
+          <div class="job-meta">
+            <span class="meta-item">
+              <i class="fas fa-map-marker-alt"></i> {{ job.localisation }}
+            </span>
+            <span class="meta-item">
+              <i class="fas fa-briefcase"></i> {{ job.typeContrat.intitule }}
+            </span>
+            <span class="meta-item">
+              <i class="fas fa-euro-sign"></i> {{ job.salaireMax }}
+            </span>
+          </div>
         </div>
+      </div>
+      <!-- <div class="job-tags">
+        <span class="tag" *ngFor="let tag of job.tags">{{ tag }}</span>
+      </div>
+      <div class="meta-item mt-2">
+        <i class="fas fa-clock"></i> {{ job.posted }}
+      </div> -->
+    </div>
+   }
+  </div>
 
-        <div class="job-details" id="jobDetails">
-            @if (!showDetail()) {
-                <div class="empty-state">
-                    <i class="fas fa-hand-pointer"></i>
-                    <h3>Sélectionnez une offre</h3>
-                    <p>Cliquez sur une offre d'emploi pour voir les détails</p>
-                </div>
+  <div 
+    class="job-details" 
+    [class.show]="showDetail() && isMobile">
+    @if (offreSelected()==undefined) {
+        <div  class="empty-state">
+        <i class="fas fa-hand-pointer"></i>
+        <h3>Sélectionnez une offre</h3>
+        <p>Cliquez sur une offre d'emploi pour voir les détails</p>
+        </div>
+    }
+    
 
-            }
-            @if (showDetail()) {
-
-                <div class="details-header">
-                    <div class="details-logo">{{offreSelected().entreprise.charAt(0)}}</div>
-                    <div class="details-info">
-                        <h2>{{offreSelected().intitule}}</h2>
-                        <div class="details-company">{{offreSelected().entreprise}}</div>
-                        <div class="details-meta">
-                            <span class="meta-item">
-                                <i class="fas fa-map-marker-alt"></i> {{offreSelected().localisation}}
-                            </span>
-                            <span class="meta-item">
-                                <i class="fas fa-briefcase"></i> {{offreSelected().typeContrat.intitule}}
-                            </span>
-                            <span class="meta-item">
-                                <i class="fas fa-euro-sign"></i> {{offreSelected().salaireMin}} Fcfa - {{offreSelected().salaireMax}} Fcfa
-                            </span>
-                            <span class="meta-item">
-                                <i class="fas fa-clock"></i> {{offreSelected().date}}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 class="section-title">
-                        <i class="fas fa-file-alt"></i> Description du poste
-                    </h3>
-                    <div class="section-content">
-                        {{offreSelected().description}}
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 class="section-title">
-                        <i class="fas fa-check-circle"></i> Compétences requises
-                    </h3>
-                    <div class="section-content">
-                        <ul class="list-group">
-                            @for (c of listCompetence(); track $index) {
-                                <li >{{c.intitule}}</li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 class="section-title">
-                        <i class="fas fa-gift"></i> Avantages
-                    </h3>
-                    <div class="section-content">
-                       <ul class="list-group">
-                            @for (a of listAvantage(); track $index) {
-                                <li >{{a.intitule}}</li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 class="section-title">
-                        <i class="fas fa-tags"></i> Technologies
-                    </h3>
-                    <div class="job-tags">
-                         @for (t of listTechnologie(); track $index) {        
-                                <span class="tag">{{t.intitule}}</span>
-                         }
-                    </div>
-                </div>
+    @if (showDetail()) {
+        <div >
+            
+            <div class="details-header" >
+                <div class="details-logo">{{ getCompanyInitial(offreSelected()!.entreprise) }}</div>
+                <div class="details-info">
+                <h2>{{ offreSelected()!.intitule }}</h2>
                 
-                <button class="apply-button" (click)="applyingForAJob()">
+                <div class="details-company">{{ offreSelected()!.entreprise }}</div>
+                <div class="details-meta">
+                    <span class="meta-item">
+                    <i class="fas fa-map-marker-alt"></i> {{ offreSelected()!.localisation }}
+                    </span>
+                    <span class="meta-item">
+                    <i class="fas fa-briefcase"></i> {{ offreSelected()!.typeContrat.intitule }}
+                    </span>
+                    <span class="meta-item">
+                    <i class="fas fa-euro-sign"></i> {{ offreSelected()!.salaireMax }}
+                    </span>
+                    <span class="meta-item">
+                    <i class="fas fa-clock"></i> {{ offreSelected()!.date }}
+                    </span>
+                </div>
+                </div>
+            </div>
+
+
+            <div class="section">
+                <h3 class="section-title">
+                <i class="fas fa-file-alt"></i> Description du poste
+                </h3>
+                <div class="section-content">
+                {{ offreSelected()!.description }}
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">
+                <i class="fas fa-check-circle"></i> Compétences requises
+                </h3>
+                <div class="section-content">
+                <ul>
+                    @for (c of listCompetence(); track $index) {
+                        <li>{{ c.intitule }}</li>
+                    }
+                </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">
+                <i class="fas fa-gift"></i> Avantages
+                </h3>
+                <div class="section-content">
+                <ul>
+                    @for (c of listAvantage(); track $index) {
+                        <li>{{ c.intitule }}</li>
+                    }
+                </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">
+                <i class="fas fa-tags"></i> Technologies
+                </h3>
+                <div class="job-tags">
+                @for (c of listAvantage(); track $index) {
+                        <span class="tag" >{{ c.intitule }}</span>
+                }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between ">
+                 <button class="apply-button m-1" (click)="applyingForAJob()">
                     <i class="fas fa-paper-plane"></i> Postuler à cette offre
                 </button>
-            }
+                @if (showDetail() && isMobile) {
+                   <button class="close-button m-1" (click)="closeSlide()">
+                      <i class="fas fa-close"></i> Fermer
+                   </button>
+                }
+            </div>
         </div>
-    </div>
+       
+    } 
+     
+  </div>
+</div>

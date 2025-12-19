@@ -1,21 +1,26 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { GeneralService } from '../../core/Service/General/general-service';
 import { Avantage } from '../../core/Model/Avantage';
 import { Competence } from '../../core/Model/Competence';
 import { Technologie } from '../../core/Model/Technologie';
 import { Offre } from '../../core/Model/Offre';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, NgModel } from '@angular/forms';
 import { CandidatureService } from '../../core/Service/Candidature/candidature-service';
 import { ResponseServer } from '../../core/Model/ResponseServer';
 
 @Component({
   selector: 'app-jobview',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './jobview.html',
   styleUrl: './jobview.css',
 })
-export class Jobview {
+export class Jobview implements OnInit{
   applyJobForm!:FormGroup; 
+
+  searchTerm = '';
+  selectedJobId: number | null = null;
+  isMobile = false;
+  showDetails = false;
 
   constructor(private fb:FormBuilder, private configurationService :GeneralService ,  private candidatureService : CandidatureService ){
     
@@ -30,6 +35,12 @@ export class Jobview {
 
     });
 
+   
+
+  }
+  ngOnInit(): void {
+     this.checkMobile();
+     window.addEventListener('resize', () => this.checkMobile());
   }
 
    idOffreSelected = signal<number>(0); 
@@ -103,23 +114,14 @@ export class Jobview {
 
  
   showDetail=signal<boolean>(false);
-  offreSelected = signal<Offre>({
-    id: 0,
-    intitule: '',
-    description: '',
-    entreprise: '',
-    localisation: '',
-    salaireMin: 0,
-    salaireMax: 0,
-    date: '',
-    typeContrat: null as any,
-    secteur: null as any
-  });
+  offreSelected = signal<Offre | undefined >(undefined);
+
 
   findDetailOffre(o:Offre){
 
     this.showDetail.set(true);
     this.offreSelected.set(o);
+    console.log(this.offreSelected()); 
 
     this.getAllCompetenceByOffre(o.id);
     this.getAllAvantageByOffre(o.id);
@@ -157,7 +159,7 @@ export class Jobview {
 
     const formData:FormData = new FormData(); 
 
-    this.applyJobForm.controls['offre'].setValue(this.offreSelected().id);
+    this.applyJobForm.controls['offre'].setValue(this.offreSelected()!.id);
     this.applyJobForm.controls['candidat'].setValue(id);
     //Status de candidature : 1 (En cours d'examination)
     this.applyJobForm.controls['status'].setValue(1);
@@ -175,5 +177,59 @@ export class Jobview {
       }
     });
   }
+
+
+
+  checkMobile(): void {
+     if (typeof window !== 'undefined') {
+        this.isMobile = window.innerWidth <= 992;
+     }
+  }
+
+  get filteredJobs(): Offre[] {
+    if (!this.searchTerm) {
+      return this.listOffre();
+    }
+    
+    const term = this.searchTerm.toLowerCase();
+    return this.listOffre().filter(job => 
+      job.intitule.toLowerCase().includes(term) ||
+      job.entreprise.toLowerCase().includes(term) ||
+      job.localisation.toLowerCase().includes(term)
+    );
+  }
+
+   
+  get selectedJob(): Offre | undefined {
+    return this.listOffre().find(job => job.id === this.selectedJobId);
+  }
+
+  selectJob(jobId: number): void {
+    this.selectedJobId = jobId;
+    
+    if (this.isMobile) {
+      this.showDetails = true;
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  goBackToList(): void {
+    this.showDetails = false;
+    document.body.style.overflow = 'auto';
+  }
+
+  applyToJob(job: Offre): void {
+    alert(`Vous allez postuler pour le poste de ${job.intitule} chez ${job.entreprise}`);
+    // Redirection vers le formulaire de candidature
+  }
+
+  getCompanyInitial(company: string): string {
+    return company.charAt(0);
+  }
   
+  closeSlide(){
+    if(this.isMobile){
+       this.showDetail.set(false);
+    } 
+  }
 }
