@@ -17,6 +17,7 @@ export const CvPlatform = {
 
     Offre : {
         all :`${posteurl}/all`,
+        findById :`${posteurl}/byid/`,
         create :`${posteurl}/create`,
         delete :`${posteurl}/delete/`,
         count : `${posteurl}/count`

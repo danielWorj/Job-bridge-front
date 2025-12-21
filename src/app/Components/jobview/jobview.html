@@ -59,7 +59,8 @@
   }
   </div>
 
-  <div 
+  
+    <div 
     class="job-details" 
     [class.show]="showDetail() && isMobile">
     @if (offreSelected()==undefined) {
@@ -72,8 +73,8 @@
     
 
     @if (showDetail()) {
-        <div >
-            
+       @if (!successApplyForAJob()) {
+         <div >
             <div class="details-header" >
                 <div class="details-logo">{{ getCompanyInitial(offreSelected()!.entreprise) }}</div>
                 <div class="details-info">
@@ -148,15 +149,73 @@
                  <button class="apply-button m-1" (click)="applyingForAJob()">
                     <i class="fas fa-paper-plane"></i> Postuler à cette offre
                 </button>
-                @if (showDetail() && isMobile) {
+                @if (showDetail()) {
                    <button class="close-button m-1" (click)="closeSlide()">
                       <i class="fas fa-close"></i> Fermer
                    </button>
                 }
             </div>
         </div>
-       
+       }
+       @if (successApplyForAJob()) {
+       <div class="success-card">
+        <div class="icon-wrapper">
+          <i class="fas fa-check"></i>
+        </div>
+
+        <h1 class="success-title">Candidature envoyée !</h1>
+        
+        <p class="success-message">
+          Votre candidature a été transmise avec succès. Nous examinerons votre profil et vous contacterons dans les plus brefs délais.
+        </p>
+
+        <div class="success-details">
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="fas fa-briefcase"></i>
+              Poste
+            </span>
+            <span class="detail-value">{{ offreSelected()?.intitule }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="fas fa-building"></i>
+              Entreprise
+            </span>
+            <span class="detail-value">{{ offreSelected()?.entreprise }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="fas fa-clock"></i>
+              Date d'envoi
+            </span>
+            <span class="detail-value">{{currentDateString()}}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">
+              <i class="fas fa-inbox"></i>
+              Statut
+            </span>
+            <span class="detail-value">En cours d'examen</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-secondary" (click)="closeSlide()">
+            <i class="fas fa-list"></i>
+            Mes candidatures
+          </button>
+          <button class="btn btn-primary" >
+            <i class="fas fa-search"></i>
+            Autres offres
+          </button>
+        </div>
+      </div>
+    }
     } 
+
+    
      
   </div>
+  
 </div>

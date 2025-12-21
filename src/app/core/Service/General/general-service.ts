@@ -22,6 +22,9 @@ export class GeneralService {
     return this.http.get<Offre[]>(CvPlatform.Offre.all); 
   }
 
+  fechOffreById(id:number):Observable<Offre>{
+    return this.http.get<Offre>(CvPlatform.Offre.findById+id); 
+  }
   fetchAllSecteur():Observable<Secteur[]>{
     return this.http.get<Secteur[]>(CvPlatform.Secteur.all); 
   }

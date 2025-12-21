@@ -35,6 +35,7 @@ export class Jobview implements OnInit{
 
     });
 
+    this.getCurrentDate();
    
 
   }
@@ -115,19 +116,34 @@ export class Jobview implements OnInit{
  
   showDetail=signal<boolean>(false);
   offreSelected = signal<Offre | undefined >(undefined);
+  isDataLoading = signal<boolean>(false); 
 
 
   findDetailOffre(o:Offre){
+   
+    //this.isDataLoading.set(true); 
 
-    this.showDetail.set(true);
-    this.offreSelected.set(o);
-    console.log(this.offreSelected()); 
+    this.configurationService.fechOffreById(o.id).subscribe({
+      next:(response : Offre)=>{
 
-    this.getAllCompetenceByOffre(o.id);
-    this.getAllAvantageByOffre(o.id);
-    this.getAllTechnologieByOffre(o.id);
+        this.offreSelected.set(response);
+        console.log(this.offreSelected()); 
+
+        this.showDetail.set(true); 
+        
+        this.getAllCompetenceByOffre(o.id);
+        this.getAllAvantageByOffre(o.id);
+        this.getAllTechnologieByOffre(o.id);
+      }, 
+      error:()=>{
+        console.error('error fecth offre : failed');
+      }
+    })
+
+
   }
 
+  successApplyForAJob = signal<boolean>(false); 
   applyingForAJob(){
     //On va prendre des ids de 1 q 3
 
@@ -169,7 +185,7 @@ export class Jobview implements OnInit{
     this.candidatureService.applyToAJob(formData).subscribe({
       next:(data :ResponseServer)=>{
         if(data.status){
-          alert('Votre candidature a bien ete enregistre'); 
+          this.successApplyForAJob.set(true);
         }
       },
       error :()=>{
@@ -178,6 +194,18 @@ export class Jobview implements OnInit{
     });
   }
 
+  currentDateString = signal(''); 
+  getCurrentDate(){
+    const currentDate: Date = new Date();
+
+  // Example 1: US English (Month/Day/Year)
+  const usDate = new Intl.DateTimeFormat('en-US').format(currentDate); 
+
+  this.currentDateString.set(usDate); 
+  
+  console.log(usDate);
+
+  }
 
 
   checkMobile(): void {

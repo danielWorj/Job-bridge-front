@@ -437,3 +437,258 @@
     font-size: 18px;
   }
 }
+
+/* Bouton de candidature success */
+.success-card {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-sizing: border-box;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: slideUp 0.6s ease-out;
+      margin: 0 auto;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-card .icon-wrapper {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      position: relative;
+      flex-shrink: 0;
+      animation: scaleIn 0.5s ease-out 0.2s both;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .success-card .icon-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 3px solid #667eea;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: pulse 2s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+    }
+
+    .success-card .icon-wrapper i {
+      font-size: 50px;
+      color: white;
+      animation: checkmark 0.8s ease-out 0.4s both;
+    }
+
+    @keyframes checkmark {
+      0% {
+        transform: scale(0) rotate(-45deg);
+      }
+      50% {
+        transform: scale(1.2) rotate(10deg);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .success-card .success-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 15px;
+      animation: fadeIn 0.6s ease-out 0.6s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-card .success-message {
+      font-size: 16px;
+      color: #718096;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeIn 0.6s ease-out 0.8s both;
+    }
+
+    .success-card .success-details {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      animation: fadeIn 0.6s ease-out 1s both;
+    }
+
+    .success-card .detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .success-card .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .success-card .detail-label {
+      font-size: 14px;
+      color: #718096;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .success-card .detail-label i {
+      color: #667eea;
+      font-size: 16px;
+    }
+
+    .success-card .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .success-card .action-buttons {
+      display: flex;
+      gap: 15px;
+      animation: fadeIn 0.6s ease-out 1.2s both;
+    }
+
+    .success-card .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .success-card .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .success-card .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .success-card .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .success-card .btn-secondary:hover {
+      background: #f7fafc;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 576px) {
+      .success-card {
+        padding: 30px 20px;
+        border-radius: 15px;
+      }
+
+      .success-card .icon-wrapper {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+      }
+
+      .success-card .icon-wrapper::before {
+        width: 100px;
+        height: 100px;
+      }
+
+      .success-card .icon-wrapper i {
+        font-size: 40px;
+      }
+
+      .success-card .success-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .success-card .success-message {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .success-card .success-details {
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .success-card .detail-label,
+      .success-card .detail-value {
+        font-size: 13px;
+      }
+
+      .success-card .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .success-card .btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+    }
