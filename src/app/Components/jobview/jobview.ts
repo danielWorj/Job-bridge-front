@@ -147,7 +147,14 @@ export class Jobview implements OnInit {
   });
 }
 
+
+  applyInProcess = signal<boolean>(false);
+
   applyingForAJob() {
+    this.successApplyForAJob.set(true);
+
+    this.applyInProcess.set(true); 
+
     const min = 1;
     const max = 3;
     const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -166,7 +173,7 @@ export class Jobview implements OnInit {
     this.candidatureService.applyToAJob(formData).subscribe({
       next: (data: ResponseServer) => {
         if (data.status) {
-          this.successApplyForAJob.set(true);
+          this.applyInProcess.set(false);
           
           // Sauvegarder l'ID du candidat pour les prochaines candidatures
           if (!sessionStorage.getItem('idCandidat')) {

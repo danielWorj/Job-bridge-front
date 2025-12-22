@@ -15,7 +15,7 @@
   </div>
 </div>
 
-<div class="main-container">
+<div class="main-container my-5">
   <div class="jobs-list" [class.hide]="showDetail() && isMobile">
   @if (listOffre().length!=0) {
      @for (job of listOffre(); track $index) {
@@ -77,12 +77,21 @@
       <div>
          <!-- Spinner pendant le chargement des détails -->
         @if (isLoadingDetails()) {
-          <div class="d-flex justify-content-center align-items-center p-5">
-            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
-              <span class="visually-hidden">Chargement des détails...</span>
+         @if (isLoadingDetails()) {
+        <div class="d-flex justify-content-center">
+            <div class="loading-container ">
+            <div class="spinner-wrapper">
+              <div class="dots-spinner">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+              <p class="loading-text">Chargement des détails...</p>
             </div>
-            <span class="ms-3 text-muted">Chargement des détails...</span>
           </div>
+        </div>
+         
+}
         }
         @else {
            <!-- Header toujours visible -->
@@ -187,7 +196,16 @@
     }
 
     @if (successApplyForAJob()) {
-      <div class="success-card">
+      @if (applyInProcess()) {
+        <div class="d-flex justify-content-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          Processus en cours ....
+        </div>
+      }
+      @if (!applyInProcess()) {
+          <div class="success-card">
         <div class="icon-wrapper">
           <i class="fas fa-check"></i>
         </div>
@@ -240,6 +258,8 @@
           </button>
         </div>
       </div>
+      }
+    
     }
   }
 </div>
