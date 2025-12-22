@@ -33,7 +33,7 @@
               <i class="fas fa-map-marker-alt"></i> {{ job.localisation }}
             </span>
             <span class="meta-item">
-              <i class="fas fa-briefcase"></i> {{ job.typeContrat.intitule }}
+              <i class="fas fa-briefcase"></i> {{ job.typeContrat?.intitule || 'Non spécifié' }}
             </span>
             <span class="meta-item">
               <i class="fas fa-euro-sign"></i> {{ job.salaireMax }}
@@ -60,105 +60,134 @@
   </div>
 
   
-    <div 
-    class="job-details" 
-    [class.show]="showDetail() && isMobile">
-    @if (offreSelected()==undefined) {
-        <div  class="empty-state">
+  <div 
+  class="job-details" 
+  [class.show]="showDetail() && isMobile">
+  @if (offreSelected()==undefined && !isLoadingDetails()) {
+      <div class="empty-state">
         <i class="fas fa-hand-pointer"></i>
         <h3>Sélectionnez une offre</h3>
         <p>Cliquez sur une offre d'emploi pour voir les détails</p>
-        </div>
-    }
-    
+      </div>
+  }
 
-    @if (showDetail()) {
-       @if (!successApplyForAJob()) {
-         <div >
-            <div class="details-header" >
-                <div class="details-logo">{{ getCompanyInitial(offreSelected()!.entreprise) }}</div>
-                <div class="details-info">
+  @if (showDetail()) {
+    
+    @if (!successApplyForAJob()) {
+      <div>
+         <!-- Spinner pendant le chargement des détails -->
+        @if (isLoadingDetails()) {
+          <div class="d-flex justify-content-center align-items-center p-5">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+              <span class="visually-hidden">Chargement des détails...</span>
+            </div>
+            <span class="ms-3 text-muted">Chargement des détails...</span>
+          </div>
+        }
+        @else {
+           <!-- Header toujours visible -->
+          @if (offreSelected()) {
+            <div class="details-header">
+              <div class="details-logo">{{ getCompanyInitial(offreSelected()!.entreprise) }}</div>
+              <div class="details-info">
                 <h2>{{ offreSelected()!.intitule }}</h2>
-                
                 <div class="details-company">{{ offreSelected()!.entreprise }}</div>
                 <div class="details-meta">
-                    <span class="meta-item">
+                  <span class="meta-item">
                     <i class="fas fa-map-marker-alt"></i> {{ offreSelected()!.localisation }}
-                    </span>
-                    <span class="meta-item">
-                    <i class="fas fa-briefcase"></i> {{ offreSelected()!.typeContrat.intitule }}
-                    </span>
-                    <span class="meta-item">
+                  </span>
+                  <span class="meta-item">
+                    <i class="fas fa-briefcase"></i> {{ offreSelected()!.typeContrat!.intitule }}
+                  </span>
+                  <span class="meta-item">
                     <i class="fas fa-euro-sign"></i> {{ offreSelected()!.salaireMax }}
-                    </span>
-                    <span class="meta-item">
+                  </span>
+                  <span class="meta-item">
                     <i class="fas fa-clock"></i> {{ offreSelected()!.date }}
-                    </span>
+                  </span>
                 </div>
-                </div>
+              </div>
             </div>
 
-
             <div class="section">
-                <h3 class="section-title">
+              <h3 class="section-title">
                 <i class="fas fa-file-alt"></i> Description du poste
-                </h3>
-                <div class="section-content">
+              </h3>
+              <div class="section-content">
                 {{ offreSelected()!.description }}
-                </div>
+              </div>
             </div>
+          }
 
+          <!-- Détails une fois chargés -->
+          @if (!isLoadingDetails() && offreSelected()) {
             <div class="section">
-                <h3 class="section-title">
+              <h3 class="section-title">
                 <i class="fas fa-check-circle"></i> Compétences requises
-                </h3>
-                <div class="section-content">
-                <ul>
+              </h3>
+              <div class="section-content">
+                @if (listCompetence().length > 0) {
+                  <ul>
                     @for (c of listCompetence(); track $index) {
-                        <li>{{ c.intitule }}</li>
+                      <li>{{ c.intitule }}</li>
                     }
-                </ul>
-                </div>
+                  </ul>
+                } @else {
+                  <p class="text-muted">Aucune compétence spécifiée</p>
+                }
+              </div>
             </div>
 
             <div class="section">
-                <h3 class="section-title">
+              <h3 class="section-title">
                 <i class="fas fa-gift"></i> Avantages
-                </h3>
-                <div class="section-content">
-                <ul>
+              </h3>
+              <div class="section-content">
+                @if (listAvantage().length > 0) {
+                  <ul>
                     @for (c of listAvantage(); track $index) {
-                        <li>{{ c.intitule }}</li>
+                      <li>{{ c.intitule }}</li>
                     }
-                </ul>
-                </div>
+                  </ul>
+                } @else {
+                  <p class="text-muted">Aucun avantage spécifié</p>
+                }
+              </div>
             </div>
 
             <div class="section">
-                <h3 class="section-title">
+              <h3 class="section-title">
                 <i class="fas fa-tags"></i> Technologies
-                </h3>
-                <div class="job-tags">
-                @for (c of listAvantage(); track $index) {
-                        <span class="tag" >{{ c.intitule }}</span>
+              </h3>
+              <div class="job-tags">
+                @if (listTechnologie().length > 0) {
+                  @for (c of listTechnologie(); track $index) {
+                    <span class="tag">{{ c.intitule }}</span>
+                  }
+                } @else {
+                  <p class="text-muted">Aucune technologie spécifiée</p>
                 }
-                </div>
+              </div>
             </div>
 
-            <div class="d-flex justify-content-between ">
-                 <button class="apply-button m-1" (click)="applyingForAJob()">
-                    <i class="fas fa-paper-plane"></i> Postuler à cette offre
+            <div class="d-flex justify-content-between">
+              <button class="apply-button m-1" (click)="applyingForAJob()">
+                <i class="fas fa-paper-plane"></i> Postuler à cette offre
+              </button>
+              @if (showDetail()) {
+                <button class="close-button m-1" (click)="closeSlide()">
+                  <i class="fas fa-close"></i> Fermer
                 </button>
-                @if (showDetail()) {
-                   <button class="close-button m-1" (click)="closeSlide()">
-                      <i class="fas fa-close"></i> Fermer
-                   </button>
-                }
+              }
             </div>
-        </div>
-       }
-       @if (successApplyForAJob()) {
-       <div class="success-card">
+          }
+        }
+       
+      </div>
+    }
+
+    @if (successApplyForAJob()) {
+      <div class="success-card">
         <div class="icon-wrapper">
           <i class="fas fa-check"></i>
         </div>
@@ -202,20 +231,17 @@
 
         <div class="action-buttons">
           <button class="btn btn-secondary" (click)="closeSlide()">
-            <i class="fas fa-list"></i>
-            Mes candidatures
+            <i class="fas fa-times"></i>
+            Fermer
           </button>
-          <button class="btn btn-primary" >
+          <button class="btn btn-primary" (click)="closeSlide()">
             <i class="fas fa-search"></i>
             Autres offres
           </button>
         </div>
       </div>
     }
-    } 
-
-    
-     
-  </div>
+  }
+</div>
   
 </div>
